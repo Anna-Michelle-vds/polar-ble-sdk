@@ -1,0 +1,26 @@
+# Generate the Xcode project with:  xcodegen generate
+name: H10EcgRr
+options:
+  bundleIdPrefix: com.somnox
+  deploymentTarget:
+    iOS: '16.0'
+settings:
+  SWIFT_VERSION: '5.0'
+  TARGETED_DEVICE_FAMILY: '1'
+packages:
+  PolarBleSdk:
+    url: https://github.com/polarofficial/polar-ble-sdk.git
+    exactVersion: 9.0.0
+targets:
+  H10EcgRr:
+    type: application
+    platform: iOS
+    sources:
+      - path: H10EcgRr
+    dependencies:
+      - package: PolarBleSdk
+    settings:
+      INFOPLIST_FILE: H10EcgRr/Info.plist
+      PRODUCT_BUNDLE_IDENTIFIER: com.somnox.h10ecgrr
+      CODE_SIGN_STYLE: Automatic
+      ENABLE_USER_SCRIPT_SANDBOXING: false

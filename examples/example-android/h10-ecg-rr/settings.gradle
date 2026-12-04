@@ -1,0 +1,28 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        maven { url 'https://jitpack.io' }
+    }
+}
+
+rootProject.name = "H10EcgRr"
+include ':app'
+
+if (localSdk.toBoolean()) {
+    include ':polar-ble-sdk'
+    def sdkDir = new File(rootDir, '../../../sources/Android/android-communications/library')
+    if (!sdkDir.exists()) {
+        throw new GradleException("localSdk=true but SDK source not found: ${sdkDir.canonicalPath}")
+    }
+    project(':polar-ble-sdk').projectDir = sdkDir
+}

@@ -1,0 +1,54 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+    id 'org.jetbrains.kotlin.plugin.compose'
+}
+
+android {
+    namespace 'com.somnox.h10ecgrr'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.somnox.h10ecgrr"
+        minSdk 33          // Polar BLE SDK 9.x requires minSdk 33
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+        if (localSdk.toBoolean()) {
+            missingDimensionStrategy 'library', 'sdk'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+    kotlinOptions {
+        jvmTarget = "21"
+    }
+    buildFeatures {
+        compose true
+    }
+}
+
+dependencies {
+    if (localSdk.toBoolean()) {
+        implementation project(':polar-ble-sdk')
+    } else {
+        implementation "com.github.polarofficial:polar-ble-sdk:${rootProject.ext.polar_sdk_version}"
+    }
+
+    implementation platform("androidx.compose:compose-bom:${rootProject.ext.compose_bom_version}")
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.activity:activity-compose:1.8.2'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.7.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.7.0'
+    implementation 'androidx.core:core-ktx:1.12.0'
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.7.3'
+}
